@@ -6,6 +6,7 @@
   "scripts": {
     "test": "cd packages/core && bun test",
     "typecheck": "cd packages/core && bunx tsc --noEmit",
-    "demo": "cd packages/core && bun examples/demo.ts"
+    "demo": "cd packages/core && bun examples/demo.ts",
+    "build:app": "cd packages/pos-app && bun scripts/build.ts"
   }
 }

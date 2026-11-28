@@ -140,16 +140,16 @@ export class Cart {
     return line;
   }
 
-  setQty(lineId: string, qty: MilliQty): void {
+  setQty(lineId: string, qty: MilliQty, approver: Actor = this.actor): void {
     const l = this.get(lineId);
-    if (qty <= 0) return this.removeLine(lineId);
-    if (qty < l.qty) assertCan(this.actor, "pos.void_line"); // reducing = partial void
+    if (qty <= 0) return this.removeLine(lineId, approver);
+    if (qty < l.qty) assertCan(approver, "pos.void_line"); // reducing = partial void
     if (!l.product.soldByWeight && qty % QTY_ONE !== 0) throw new Error("piece items need whole quantities");
     l.qty = qty;
   }
 
-  removeLine(lineId: string): void {
-    assertCan(this.actor, "pos.void_line");
+  removeLine(lineId: string, approver: Actor = this.actor): void {
+    assertCan(approver, "pos.void_line");
     this.lines = this.lines.filter((l) => l.lineId !== lineId);
   }
 
