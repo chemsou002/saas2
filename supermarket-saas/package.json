@@ -1,0 +1,11 @@
+{
+  "name": "supermarket-saas",
+  "private": true,
+  "type": "module",
+  "workspaces": ["packages/*"],
+  "scripts": {
+    "test": "cd packages/core && bun test",
+    "typecheck": "cd packages/core && bunx tsc --noEmit",
+    "demo": "cd packages/core && bun examples/demo.ts"
+  }
+}

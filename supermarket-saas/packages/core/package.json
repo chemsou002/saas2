@@ -1,0 +1,11 @@
+{
+  "name": "@market/core",
+  "private": true,
+  "type": "module",
+  "main": "src/index.ts",
+  "description": "Pure, framework-free domain core: money, barcodes, scanner detection, cart, costing (FIFO/FEFO/WAC), profit reports, offline outbox.",
+  "devDependencies": {
+    "@types/bun": "latest",
+    "typescript": "^5.9.3"
+  }
+}
